@@ -116,7 +116,7 @@ export default function ServicesPage() {
             </div>
 
             {/* PRICING */}
-            <div className="border border-[#D8CEC4]">
+            <div className="hidden">
 
               <button
                 onClick={() => toggleSection("pricing")}
@@ -297,7 +297,7 @@ export default function ServicesPage() {
             </div>
 
             {/* PRICING */}
-            <div className="border border-[#D8CEC4]">
+            <div className="hidden">
 
               <button
                 onClick={() => toggleSection("icePricing")}
@@ -465,7 +465,7 @@ export default function ServicesPage() {
       </div>
 
       {/* PRICING */}
-      <div className="border border-[#D8CEC4]">
+      <div className="hidden">
 
         <button
           onClick={() => toggleSection("acaiPricing")}

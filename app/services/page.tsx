@@ -279,7 +279,7 @@ export default function ServicesPage() {
 
                     <li>Up to 2 ice cream flavors</li>
 
-                    <li>Up to 8 unlimited toppings</li>
+                    <li>Up to 10 unlimited toppings</li>
 
                     <li>Up to 4 drizzles</li>
 
@@ -446,7 +446,7 @@ export default function ServicesPage() {
 
               <li>Acai bowls</li>
 
-              <li>Up to 8 unlimited toppings</li>
+              <li>Up to 9 unlimited toppings</li>
 
               <li>Up to 4 drizzles</li>
 

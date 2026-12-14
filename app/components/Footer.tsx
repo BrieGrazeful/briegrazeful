@@ -24,7 +24,7 @@ export default function Footer() {
             Home
         </a>
 
-        <a href="/services" className="hover:opacity-60 transition">
+        <a href="/mobile-services" className="hover:opacity-60 transition">
             Services
         </a>
 

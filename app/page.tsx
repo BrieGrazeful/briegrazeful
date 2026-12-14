@@ -49,7 +49,7 @@ export default function Home() {
           </a>
 
           <a
-            href="/services"
+            href="/mobile-services"
             className="border border-white px-6 py-4 rounded-full uppercase tracking-[0.15em] text-sm hover:bg-white hover:text-[#2A2623] transition"
           >
             Our Services

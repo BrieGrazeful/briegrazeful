@@ -7,7 +7,9 @@ import { FiChevronDown } from "react-icons/fi";
 export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [servicesOpen, setServicesOpen] = useState(false);
+  const [contactOpen, setContactOpen] = useState(false);
   const [mobileServicesOpen, setMobileServicesOpen] = useState(false);
+  const [mobileContactOpen, setMobileContactOpen] = useState(false);
 
   return (
     <>
@@ -33,7 +35,10 @@ export default function Navbar() {
           <div className="relative">
             <button
               type="button"
-              onClick={() => setServicesOpen(!servicesOpen)}
+              onClick={() => {
+                setServicesOpen(!servicesOpen);
+                setContactOpen(false);
+              }}
               aria-expanded={servicesOpen}
               className="flex items-center gap-2 hover:opacity-60 transition uppercase tracking-[0.2em] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8A7B70] rounded-sm"
             >
@@ -46,7 +51,6 @@ export default function Navbar() {
                   servicesOpen ? "rotate-180" : ""
                 }`}
               />
-
             </button>
 
             {servicesOpen && (
@@ -78,9 +82,48 @@ export default function Navbar() {
             Gallery
           </a>
 
-          <a href="/inquiry" className="hover:opacity-60 transition">
-            Contact Us
-          </a>
+          {/* CONTACT US DROPDOWN */}
+          <div className="relative">
+            <button
+              type="button"
+              onClick={() => {
+                setContactOpen(!contactOpen);
+                setServicesOpen(false);
+              }}
+              aria-expanded={contactOpen}
+              className="flex items-center gap-2 hover:opacity-60 transition uppercase tracking-[0.2em] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8A7B70] rounded-sm"
+            >
+              Contact Us
+
+              <FiChevronDown
+                size={16}
+                aria-hidden="true"
+                className={`shrink-0 transition-transform duration-300 ${
+                  contactOpen ? "rotate-180" : ""
+                }`}
+              />
+            </button>
+
+            {contactOpen && (
+              <div className="absolute right-0 top-full mt-4 w-72 bg-white shadow-xl z-50 py-3 normal-case tracking-normal">
+
+                <a
+                  href="/inquiry"
+                  className="block px-6 py-4 text-base hover:bg-[#F7F3EE] transition"
+                >
+                  Mobile Services Inquiry
+                </a>
+
+                <a
+                  href="/board-inquiry"
+                  className="block px-6 py-4 text-base hover:bg-[#F7F3EE] transition"
+                >
+                  Charcuterie Board Inquiry
+                </a>
+
+              </div>
+            )}
+          </div>
 
           <a href="/faq" className="hover:opacity-60 transition">
             FAQ
@@ -114,20 +157,22 @@ export default function Navbar() {
 
             <button
               type="button"
-              onClick={() => setMobileServicesOpen(!mobileServicesOpen)}
+              onClick={() => {
+                setMobileServicesOpen(!mobileServicesOpen);
+                setMobileContactOpen(false);
+              }}
               aria-expanded={mobileServicesOpen}
-              className="flex items-center gap-2 uppercase tracking-[0.25em] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8A7B70] rounded-sm"
+              className="flex items-center gap-2 uppercase tracking-[0.25em]"
             >
               Services
 
               <FiChevronDown
                 size={16}
                 aria-hidden="true"
-                className={`shrink-0 transition-transform duration-300 ${
+                className={`transition-transform duration-300 ${
                   mobileServicesOpen ? "rotate-180" : ""
                 }`}
               />
-
             </button>
 
             {mobileServicesOpen && (
@@ -161,9 +206,51 @@ export default function Navbar() {
             Gallery
           </a>
 
-          <a href="/inquiry" onClick={() => setMenuOpen(false)}>
-            Contact Us
-          </a>
+          {/* MOBILE CONTACT US DROPDOWN */}
+          <div className="flex flex-col items-center gap-4">
+
+            <button
+              type="button"
+              onClick={() => {
+                setMobileContactOpen(!mobileContactOpen);
+                setMobileServicesOpen(false);
+              }}
+              aria-expanded={mobileContactOpen}
+              className="flex items-center gap-2 uppercase tracking-[0.25em]"
+            >
+              Contact Us
+
+              <FiChevronDown
+                size={16}
+                aria-hidden="true"
+                className={`transition-transform duration-300 ${
+                  mobileContactOpen ? "rotate-180" : ""
+                }`}
+              />
+            </button>
+
+            {mobileContactOpen && (
+              <div className="flex flex-col items-center gap-4 text-xs tracking-[0.2em]">
+
+                <a
+                  href="/inquiry"
+                  onClick={() => setMenuOpen(false)}
+                  className="hover:opacity-60"
+                >
+                  Mobile Services Inquiry
+                </a>
+
+                <a
+                  href="/board-inquiry"
+                  onClick={() => setMenuOpen(false)}
+                  className="hover:opacity-60"
+                >
+                  Charcuterie Board Inquiry
+                </a>
+
+              </div>
+            )}
+          </div>
 
           <a href="/faq" onClick={() => setMenuOpen(false)}>
             FAQ
@@ -174,3 +261,4 @@ export default function Navbar() {
     </>
   );
 }
+

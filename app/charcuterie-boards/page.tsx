@@ -253,7 +253,7 @@ export default function CharcuterieBoardsPage() {
 
             {/* CTA */}
             <a
-              href="/inquiry"
+              href="/board-inquiry"
               className="inline-block mt-12 bg-[#2A2623] text-white px-10 py-5 rounded-full uppercase tracking-[0.2em] text-sm hover:bg-[#4A433D] transition"
             >
               Inquire Now

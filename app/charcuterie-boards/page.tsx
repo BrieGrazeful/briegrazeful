@@ -16,30 +16,33 @@ export default function CharcuterieBoardsPage() {
     {
       id: "petite",
       name: "Petite",
+      type: "Box",
       serves: "Serves 1",
       image: "/petite-board.jpeg",
-      size: "5 × 5",
-      price: "$14.99 per box",
-      minimum: "Minimum order of 12",
+      size: '5 × 5"',
+      price: "$15 per box",
+      minimum: "Minimum order of 8",
       included: [
-        "Two artisan cheeses",
+        "One artisan cheese",
         "One premium cured meat",
         "Olives",
         "Fruits",
         "Crackers",
         "Chocolate",
+        "Fruit preserves",
       ],
     },
     {
-      id: "standard",
-      name: "Standard",
-      serves: "Serves up to 8",
-      image: "/standard-board.jpeg",
-      size: "18 × 12",
-      price: "$149.99",
+      id: "small",
+      name: "Small",
+      type: "Board",
+      serves: "Serves 4–8",
+      image: "/small-board.jpeg",
+      size: '14 × 10"',
+      price: "$110",
       minimum: "",
       included: [
-        "Three artisan cheeses",
+        "Two artisan cheeses",
         "Two premium cured meats",
         "Olives",
         "Fruits",
@@ -49,12 +52,33 @@ export default function CharcuterieBoardsPage() {
       ],
     },
     {
+      id: "standard",
+      name: "Standard",
+      type: "Board",
+      serves: "Serves 8–12",
+      image: "/standard-board.jpeg",
+      size: '18 × 12"',
+      price: "$175",
+      minimum: "",
+      included: [
+        "Three artisan cheeses",
+        "Two premium cured meats",
+        "Olives",
+        "Fruits",
+        "Crackers",
+        "Chocolate",
+        "Fruit preserves",
+        "Honey",
+      ],
+    },
+    {
       id: "large",
       name: "Large",
-      serves: "Serves up to 12",
+      type: "Board",
+      serves: "Serves 12–16",
       image: "/large-board.jpeg",
-      size: "22 × 10",
-      price: "$194.99",
+      size: '21 × 14"',
+      price: "$210",
       minimum: "",
       included: [
         "Four artisan cheeses",
@@ -111,7 +135,7 @@ export default function CharcuterieBoardsPage() {
           >
             <img
               src={board.image}
-              alt={`${board.name} Charcuterie`}
+              alt={`${board.name} Charcuterie ${board.type}`}
               className="w-full h-[400px] md:h-[750px] object-cover rounded-[2rem]"
             />
           </div>
@@ -132,14 +156,14 @@ export default function CharcuterieBoardsPage() {
             <h2 className="text-5xl md:text-7xl font-serif leading-none">
               {board.name}
               <br />
-              Charcuterie
+              Charcuterie {board.type}
             </h2>
 
             <p className="mt-10 text-xl leading-9 text-[#5A514B]">
-              Our {board.name.toLowerCase()} {board.size} charcuterie
-              box is thoughtfully curated with artisan cheeses,
-              premium cured meats, and an assortment of delicious
-              accompaniments.
+              Our {board.name.toLowerCase()} {board.size} charcuterie{" "}
+              {board.type.toLowerCase()} is thoughtfully curated with
+              artisan cheese, premium cured meat, and an assortment
+              of delicious accompaniments.
             </p>
 
             {/* ACCORDIONS */}
@@ -149,6 +173,7 @@ export default function CharcuterieBoardsPage() {
               <div className="border border-[#D8CEC4]">
 
                 <button
+                  type="button"
                   onClick={() => toggleSection(`${board.id}-included`)}
                   aria-expanded={openSection === `${board.id}-included`}
                   className="w-full flex justify-between items-center p-8 text-left"
@@ -182,6 +207,7 @@ export default function CharcuterieBoardsPage() {
               <div className="border border-[#D8CEC4]">
 
                 <button
+                  type="button"
                   onClick={() => toggleSection(`${board.id}-pricing`)}
                   aria-expanded={openSection === `${board.id}-pricing`}
                   className="w-full flex justify-between items-center p-8 text-left"
@@ -210,7 +236,7 @@ export default function CharcuterieBoardsPage() {
 
                     </div>
 
-                    <p>Box Size: {board.size}</p>
+                    <p>{board.type} Size: {board.size}</p>
 
                     {board.minimum && (
                       <p className="mt-4 font-medium">

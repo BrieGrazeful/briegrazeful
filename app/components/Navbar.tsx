@@ -2,6 +2,7 @@
 "use client";
 
 import { useState } from "react";
+import { FiChevronDown } from "react-icons/fi";
 
 export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -31,13 +32,21 @@ export default function Navbar() {
           {/* SERVICES DROPDOWN */}
           <div className="relative">
             <button
+              type="button"
               onClick={() => setServicesOpen(!servicesOpen)}
-              className="flex items-center gap-2 hover:opacity-60 transition uppercase tracking-[0.2em]"
+              aria-expanded={servicesOpen}
+              className="flex items-center gap-2 hover:opacity-60 transition uppercase tracking-[0.2em] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8A7B70] rounded-sm"
             >
               Services
-              <span className="text-lg">
-                {servicesOpen ? "⌃" : "⌄"}
-              </span>
+
+              <FiChevronDown
+                size={16}
+                aria-hidden="true"
+                className={`shrink-0 transition-transform duration-300 ${
+                  servicesOpen ? "rotate-180" : ""
+                }`}
+              />
+
             </button>
 
             {servicesOpen && (
@@ -81,8 +90,11 @@ export default function Navbar() {
 
         {/* MOBILE MENU BUTTON */}
         <button
+          type="button"
           className="md:hidden text-4xl"
           onClick={() => setMenuOpen(!menuOpen)}
+          aria-label="Toggle navigation menu"
+          aria-expanded={menuOpen}
         >
           ☰
         </button>
@@ -99,16 +111,28 @@ export default function Navbar() {
 
           {/* MOBILE SERVICES DROPDOWN */}
           <div className="flex flex-col items-center gap-4">
+
             <button
+              type="button"
               onClick={() => setMobileServicesOpen(!mobileServicesOpen)}
-              className="flex items-center gap-2"
+              aria-expanded={mobileServicesOpen}
+              className="flex items-center gap-2 uppercase tracking-[0.25em] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8A7B70] rounded-sm"
             >
               Services
-              <span>{mobileServicesOpen ? "⌃" : "⌄"}</span>
+
+              <FiChevronDown
+                size={16}
+                aria-hidden="true"
+                className={`shrink-0 transition-transform duration-300 ${
+                  mobileServicesOpen ? "rotate-180" : ""
+                }`}
+              />
+
             </button>
 
             {mobileServicesOpen && (
               <div className="flex flex-col items-center gap-4 text-xs tracking-[0.2em]">
+
                 <a
                   href="/mobile-services"
                   onClick={() => setMenuOpen(false)}
@@ -124,6 +148,7 @@ export default function Navbar() {
                 >
                   Charcuterie Boards
                 </a>
+
               </div>
             )}
           </div>
